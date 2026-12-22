@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Heart, ShoppingBag, Trash2 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
-export const WishlistPage: React.FC = () => {
+export const WishlistPage = () => {
   const { wishlist, toggleWishlist, moveWishlistToCart } = useStore();
 
   return (
@@ -61,7 +61,7 @@ export const WishlistPage: React.FC = () => {
                       {product.name}
                     </Link>
                     <p className="text-sm font-medium text-[#0B0B0C] mt-1">
-                      \${product.price.toLocaleString()}
+                      ${product.price.toLocaleString()}
                     </p>
                   </div>
 

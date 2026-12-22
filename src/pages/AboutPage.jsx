@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
-export const AboutPage: React.FC = () => {
+export const AboutPage = () => {
   return (
     <div className="bg-[#FAF8F5] min-h-screen">
       {/* Hero */}

@@ -1,35 +1,9 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { CartItem, Product, ProductColor } from '../types';
 
-interface StoreContextType {
-  cart: CartItem[];
-  wishlist: Product[];
-  addToCart: (
-    product: Product,
-    size?: string,
-    color?: ProductColor,
-    quantity?: number
-  ) => void;
-  removeFromCart: (productId: string, size: string, colorName: string) => void;
-  updateQuantity: (
-    productId: string,
-    size: string,
-    colorName: string,
-    quantity: number
-  ) => void;
-  clearCart: () => void;
-  toggleWishlist: (product: Product) => void;
-  isInWishlist: (productId: string) => boolean;
-  moveWishlistToCart: (product: Product) => void;
-  cartCount: number;
-  cartSubtotal: number;
-  toastMessage: string | null;
-}
+const StoreContext = createContext(undefined);
 
-const StoreContext = createContext<StoreContextType | undefined>(undefined);
-
-export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [cart, setCart] = useState<CartItem[]>(() => {
+export const StoreProvider = ({ children }) => {
+  const [cart, setCart] = useState(() => {
     try {
       const saved = localStorage.getItem('luxe_cart');
       return saved ? JSON.parse(saved) : [];
@@ -38,7 +12,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   });
 
-  const [wishlist, setWishlist] = useState<Product[]>(() => {
+  const [wishlist, setWishlist] = useState(() => {
     try {
       const saved = localStorage.getItem('luxe_wishlist');
       return saved ? JSON.parse(saved) : [];
@@ -47,7 +21,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   });
 
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [toastMessage, setToastMessage] = useState(null);
 
   useEffect(() => {
     localStorage.setItem('luxe_cart', JSON.stringify(cart));
@@ -57,7 +31,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     localStorage.setItem('luxe_wishlist', JSON.stringify(wishlist));
   }, [wishlist]);
 
-  const showToast = useCallback((msg: string) => {
+  const showToast = useCallback((msg) => {
     setToastMessage(msg);
     setTimeout(() => {
       setToastMessage((prev) => (prev === msg ? null : prev));
@@ -65,12 +39,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   const addToCart = useCallback(
-    (
-      product: Product,
-      size?: string,
-      color?: ProductColor,
-      quantity = 1
-    ) => {
+    (product, size, color, quantity = 1) => {
       const chosenSize = size || product.sizes[0];
       const chosenColor = color || product.colors[0];
 
@@ -104,24 +73,21 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [showToast]
   );
 
-  const removeFromCart = useCallback(
-    (productId: string, size: string, colorName: string) => {
-      setCart((prev) =>
-        prev.filter(
-          (item) =>
-            !(
-              item.product.id === productId &&
-              item.selectedSize === size &&
-              item.selectedColor.name === colorName
-            )
-        )
-      );
-    },
-    []
-  );
+  const removeFromCart = useCallback((productId, size, colorName) => {
+    setCart((prev) =>
+      prev.filter(
+        (item) =>
+          !(
+            item.product.id === productId &&
+            item.selectedSize === size &&
+            item.selectedColor.name === colorName
+          )
+      )
+    );
+  }, []);
 
   const updateQuantity = useCallback(
-    (productId: string, size: string, colorName: string, quantity: number) => {
+    (productId, size, colorName, quantity) => {
       if (quantity <= 0) {
         removeFromCart(productId, size, colorName);
         return;
@@ -144,7 +110,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   const toggleWishlist = useCallback(
-    (product: Product) => {
+    (product) => {
       setWishlist((prev) => {
         const exists = prev.some((p) => p.id === product.id);
         if (exists) {
@@ -160,12 +126,12 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   const isInWishlist = useCallback(
-    (productId: string) => wishlist.some((p) => p.id === productId),
+    (productId) => wishlist.some((p) => p.id === productId),
     [wishlist]
   );
 
   const moveWishlistToCart = useCallback(
-    (product: Product) => {
+    (product) => {
       addToCart(product, product.sizes[0], product.colors[0], 1);
       setWishlist((prev) => prev.filter((p) => p.id !== product.id));
     },

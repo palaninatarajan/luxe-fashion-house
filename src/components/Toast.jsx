@@ -2,7 +2,7 @@ import React from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
-export const Toast: React.FC = () => {
+export const Toast = () => {
   const { toastMessage } = useStore();
 
   if (!toastMessage) return null;

@@ -6,7 +6,7 @@ const SERVICES = [
     title: 'Software Engineer Services',
     icon: Code2,
     description:
-      'Full-stack luxury e-commerce architecture, bespoke web applications, high-performance TypeScript & React systems, and scalable API integrations.',
+      'Full-stack luxury e-commerce architecture, bespoke web applications, high-performance React systems, and scalable API integrations.',
   },
   {
     title: 'UI/UX Designer Services',
@@ -22,7 +22,7 @@ const SERVICES = [
   },
 ];
 
-export const ContactPage: React.FC = () => {
+export const ContactPage = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -33,7 +33,7 @@ export const ContactPage: React.FC = () => {
   });
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     setSubmitted(true);
   };

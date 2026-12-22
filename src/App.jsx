@@ -15,7 +15,7 @@ import { SearchPage } from './pages/SearchPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 
-export const App: React.FC = () => {
+export const App = () => {
   return (
     <StoreProvider>
       <BrowserRouter>

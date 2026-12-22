@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { label: 'Contact Us', to: '/contact' },
 ];
 
-export const Navbar: React.FC = () => {
+export const Navbar = () => {
   const { cartCount, wishlist } = useStore();
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
@@ -21,7 +21,7 @@ export const Navbar: React.FC = () => {
     <header className="sticky top-0 z-50 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E6E0D6]">
       {/* Top announcement bar */}
       <div className="bg-[#0B0B0C] text-[#FAF8F5] text-[11px] tracking-[0.22em] uppercase text-center py-2 px-4">
-        Complimentary Worldwide Express Delivery on Orders Over \$350
+        Complimentary Worldwide Express Delivery on Orders Over $350
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">

@@ -1,6 +1,4 @@
-import { Product } from '../types';
-
-export const PRODUCTS: Product[] = [
+export const PRODUCTS = [
   // ==================== MEN'S COLLECTION ====================
   {
     id: 'men-shirt-01',
@@ -379,7 +377,7 @@ export const MEN_CATEGORIES = [
   'Trousers',
   'Jackets',
   'Ethnic Wear',
-] as const;
+];
 
 export const WOMEN_CATEGORIES = [
   'All',
@@ -388,4 +386,4 @@ export const WOMEN_CATEGORIES = [
   'Sarees',
   'Co-ord Sets',
   'Jackets',
-] as const;
+];

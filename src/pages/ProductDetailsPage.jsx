@@ -5,8 +5,8 @@ import { PRODUCTS } from '../data/products';
 import { useStore } from '../context/StoreContext';
 import { ProductCard } from '../components/ProductCard';
 
-export const ProductDetailsPage: React.FC = () => {
-  const { id } = useParams<{ id: string }>();
+export const ProductDetailsPage = () => {
+  const { id } = useParams();
   const navigate = useNavigate();
   const { addToCart, toggleWishlist, isInWishlist } = useStore();
 
@@ -113,12 +113,12 @@ export const ProductDetailsPage: React.FC = () => {
             {/* Pricing */}
             <div className="flex items-baseline gap-3 pb-6 border-b border-[#E6E0D6]">
               <span className="text-2xl font-medium text-[#0B0B0C]">
-                \${product.price.toLocaleString()}
+                ${product.price.toLocaleString()}
               </span>
               {product.originalPrice > product.price && (
                 <>
                   <span className="text-base text-[#6B6B73] line-through">
-                    \${product.originalPrice.toLocaleString()}
+                    ${product.originalPrice.toLocaleString()}
                   </span>
                   <span className="text-xs uppercase tracking-[0.15em] text-[#C5A059] font-medium">
                     Save {product.discountPercent}%

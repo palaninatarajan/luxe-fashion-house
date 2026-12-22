@@ -3,14 +3,14 @@ import { Link } from 'react-router-dom';
 import { Minus, Plus, Trash2, ShoppingBag, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
-export const CartPage: React.FC = () => {
+export const CartPage = () => {
   const { cart, updateQuantity, removeFromCart, clearCart, cartSubtotal } = useStore();
   const [checkedOut, setCheckedOut] = useState(false);
 
   const shipping = cartSubtotal >= 350 || cartSubtotal === 0 ? 0 : 25;
   const total = cartSubtotal + shipping;
 
-  const handleCheckout = (e: React.FormEvent) => {
+  const handleCheckout = (e) => {
     e.preventDefault();
     setCheckedOut(true);
     clearCart();
@@ -114,7 +114,7 @@ export const CartPage: React.FC = () => {
                         </p>
                       </div>
                       <p className="text-base font-medium text-[#0B0B0C]">
-                        \${(item.product.price * item.quantity).toLocaleString()}
+                        ${(item.product.price * item.quantity).toLocaleString()}
                       </p>
                     </div>
 
@@ -189,18 +189,18 @@ export const CartPage: React.FC = () => {
                   <div className="flex justify-between text-[#6B6B73]">
                     <span>Subtotal</span>
                     <span className="text-[#0B0B0C]">
-                      \${cartSubtotal.toLocaleString()}
+                      ${cartSubtotal.toLocaleString()}
                     </span>
                   </div>
                   <div className="flex justify-between text-[#6B6B73]">
                     <span>Express Delivery</span>
                     <span className="text-[#0B0B0C]">
-                      {shipping === 0 ? 'Complimentary' : `\$${shipping}`}
+                      {shipping === 0 ? 'Complimentary' : `$${shipping}`}
                     </span>
                   </div>
                   <div className="pt-3 border-t border-[#E6E0D6] flex justify-between text-base font-medium text-[#0B0B0C]">
                     <span>Total</span>
-                    <span>\${total.toLocaleString()}</span>
+                    <span>${total.toLocaleString()}</span>
                   </div>
                 </div>
 

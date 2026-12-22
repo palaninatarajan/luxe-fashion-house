@@ -4,7 +4,7 @@ import { ArrowRight, Sparkles } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
 import { ProductCard } from '../components/ProductCard';
 
-export const HomePage: React.FC = () => {
+export const HomePage = () => {
   const newArrivals = PRODUCTS.filter((p) => p.tags.includes('new-arrival')).slice(0, 4);
   const trending = PRODUCTS.filter((p) => p.tags.includes('trending')).slice(0, 4);
   const bestSellers = PRODUCTS.filter((p) => p.tags.includes('best-seller')).slice(0, 4);

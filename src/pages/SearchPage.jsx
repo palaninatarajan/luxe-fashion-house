@@ -13,7 +13,7 @@ const SUGGESTED_KEYWORDS = [
   'LUXE ATELIER',
 ];
 
-export const SearchPage: React.FC = () => {
+export const SearchPage = () => {
   const [query, setQuery] = useState('');
 
   const results = useMemo(() => {

@@ -1,14 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, Star, ShoppingBag } from 'lucide-react';
-import { Product } from '../types';
 import { useStore } from '../context/StoreContext';
 
-interface ProductCardProps {
-  product: Product;
-}
-
-export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+export const ProductCard = ({ product }) => {
   const { toggleWishlist, isInWishlist, addToCart } = useStore();
   const wishlisted = isInWishlist(product.id);
 
@@ -80,11 +75,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
         <div className="mt-2.5 flex items-baseline gap-2.5">
           <span className="text-sm font-medium text-[#0B0B0C]">
-            \${product.price.toLocaleString()}
+            ${product.price.toLocaleString()}
           </span>
           {product.originalPrice > product.price && (
             <span className="text-xs text-[#6B6B73] line-through">
-              \${product.originalPrice.toLocaleString()}
+              ${product.originalPrice.toLocaleString()}
             </span>
           )}
         </div>
